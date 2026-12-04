@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github-dark.min.css";
+
+:root {
+  --bg-page: #f4f6fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #2563eb;
+}
+
+[data-theme="sepia"] {
+  --bg-page: #f5efe2;
+  --bg-card: #fdfaf2;
+  --bg-subtle: #ece3cf;
+  --text-main: #2d2418;
+  --text-muted: #6f614d;
+  --border-color: #dfd4be;
+  --accent: #b45309;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-subtle: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #263248;
+  --accent: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile reading typography inside markdown blocks */
+.md-body {
+  line-height: 1.72;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.md-body.text-size-sm {
+  font-size: 0.875rem;
+}
+
+.md-body.text-size-md {
+  font-size: 0.96rem;
+}
+
+.md-body.text-size-lg {
+  font-size: 1.08rem;
+}
+
+.md-body p {
+  margin: 0.55em 0;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4 {
+  font-weight: 700;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+  line-height: 1.35;
+}
+
+.md-body ul,
+.md-body ol {
+  margin: 0.5em 0;
+  padding-left: 1.35em;
+}
+
+.md-body ul {
+  list-style-type: disc;
+}
+
+.md-body ol {
+  list-style-type: decimal;
+}
+
+.md-body li {
+  margin: 0.25em 0;
+}
+
+.md-body blockquote {
+  margin: 0.7em 0;
+  padding: 0.5em 0.85em;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.md-body code:not(pre code) {
+  background: var(--bg-subtle);
+  padding: 0.12em 0.38em;
+  border-radius: 0.32rem;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.md-body pre {
+  margin: 0.75em 0;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  background: #0d1117;
+  padding: 0.85rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.md-body pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  color: #e6edf3;
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.88em;
+  display: block;
+  overflow-x: auto;
+}
+
+.md-body th,
+.md-body td {
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.md-body th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+/* Keep KaTeX formulas scrollable on narrow phones without breaking layout */
+.md-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  margin: 0.65em 0;
+}
+
+.md-body .katex {
+  font-size: 1.05em;
+}
+
+/* Safe area bottom padding for Android gesture bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
