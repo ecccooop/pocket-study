@@ -33,6 +33,8 @@ export interface KnowledgeBlock {
   chapter: string
   title: string
   content: string
+  /** Optional rich HTML snapshot (e.g. exported Cursor Canvas / interactive diagram page) */
+  htmlSnapshot?: string
   tags: string[]
   sourceAI: SourceAI
   images: BlockImage[]

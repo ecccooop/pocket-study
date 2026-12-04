@@ -459,6 +459,34 @@ export default function App() {
     return { blockCount: newBlocks.length, cardCount: newCards.length }
   }
 
+  const handleImportHtmlBlocks = async (params: {
+    subjectId: string
+    sourceAI: SourceAI
+    chapter: string
+    items: { title: string; html: string; plainSummary: string }[]
+  }) => {
+    const now = Date.now()
+    const baseOrder = blocks.filter((b) => b.subjectId === params.subjectId).length
+    const newBlocks: KnowledgeBlock[] = params.items.map((item, i) => ({
+      id: uid('blk'),
+      subjectId: params.subjectId,
+      chapter: params.chapter,
+      title: item.title,
+      content: item.plainSummary,
+      htmlSnapshot: item.html,
+      tags: ['图解网页'],
+      sourceAI: params.sourceAI,
+      images: [],
+      grokNotes: [],
+      order: baseOrder + i,
+      createdAt: now,
+      updatedAt: now,
+    }))
+    await db.blocks.bulkPut(newBlocks)
+    await reloadAll()
+    return { blockCount: newBlocks.length }
+  }
+
   const handleReviewCard = async (card: Flashcard, grade: Grade, retention: number) => {
     const nextFsrs = await reviewFSRSCard(card.fsrs, grade, retention)
     const now = Date.now()
@@ -606,6 +634,7 @@ export default function App() {
             setSubjectModalOpen(true)
           }}
           onImportBlocks={handleImportBlocks}
+          onImportHtmlBlocks={handleImportHtmlBlocks}
           onGoToLibrary={(subId) => {
             setActiveSubjectId(subId)
             setActiveTab('library')

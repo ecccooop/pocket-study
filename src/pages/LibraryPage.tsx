@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   Edit3,
+  Maximize2,
   Pin,
   Plus,
   Search,
@@ -55,6 +56,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
   const [searchQuery, setSearchQuery] = useState('')
   const [collapsedBlockIds, setCollapsedBlockIds] = useState<Record<string, boolean>>({})
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null)
+  const [fullscreenHtmlBlock, setFullscreenHtmlBlock] = useState<KnowledgeBlock | null>(null)
   const [toast, setToast] = useState('')
 
   const showToast = (msg: string) => {
@@ -405,7 +407,38 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                       {/* Block body */}
                       {!collapsed && (
                         <div className="px-4 pb-3">
-                          <MarkdownView content={block.content} fontSize={settings.fontSize} />
+                          {block.htmlSnapshot ? (
+                            <div
+                              className="my-2 overflow-hidden rounded-2xl border bg-white"
+                              style={{ borderColor: 'var(--border-color)' }}
+                            >
+                              <div className="flex items-center justify-between border-b bg-slate-50 px-3 py-2 text-xs">
+                                <span className="font-semibold text-slate-700">
+                                  🌐 完整带图交互网页（离线可用）
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setFullscreenHtmlBlock(block)}
+                                  className="flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white active:scale-95"
+                                >
+                                  <Maximize2 className="h-3 w-3" />
+                                  <span>全屏看图解</span>
+                                </button>
+                              </div>
+                              <iframe
+                                title={block.title}
+                                srcDoc={block.htmlSnapshot}
+                                sandbox="allow-scripts allow-popups allow-same-origin"
+                                className="h-[460px] w-full border-0 bg-white"
+                              />
+                            </div>
+                          ) : (
+                            <MarkdownView
+                              content={block.content}
+                              fontSize={settings.fontSize}
+                              onZoomImage={setZoomImageUrl}
+                            />
+                          )}
 
                           {/* Gemini / Attached diagrams */}
                           {block.images && block.images.length > 0 && (
@@ -528,7 +561,11 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
           onClick={() => setZoomImageUrl(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3"
         >
-          <img src={zoomImageUrl} alt="放大查看" className="max-h-[90vh] max-w-full rounded-xl object-contain" />
+          <img
+            src={zoomImageUrl}
+            alt="放大查看"
+            className="max-h-[90vh] max-w-full rounded-xl bg-white object-contain p-1"
+          />
           <button
             type="button"
             onClick={() => setZoomImageUrl(null)}
@@ -536,6 +573,29 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
           >
             <X className="h-5 w-5" />
           </button>
+        </div>
+      )}
+
+      {/* Fullscreen Interactive HTML Diagram Modal */}
+      {fullscreenHtmlBlock?.htmlSnapshot && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-white">
+          <div className="flex items-center justify-between border-b bg-slate-900 px-4 py-2.5 text-white">
+            <span className="truncate text-xs font-bold">{fullscreenHtmlBlock.title}</span>
+            <button
+              type="button"
+              onClick={() => setFullscreenHtmlBlock(null)}
+              className="flex shrink-0 items-center gap-1 rounded-lg bg-white/15 px-3 py-1 text-xs font-semibold"
+            >
+              <X className="h-4 w-4" />
+              <span>退出全屏</span>
+            </button>
+          </div>
+          <iframe
+            title={fullscreenHtmlBlock.title}
+            srcDoc={fullscreenHtmlBlock.htmlSnapshot}
+            sandbox="allow-scripts allow-popups allow-same-origin"
+            className="flex-1 w-full border-0 bg-white"
+          />
         </div>
       )}
 
